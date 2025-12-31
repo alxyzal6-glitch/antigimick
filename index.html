@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Code Portal | ALLZZ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8a2be2;
+            --secondary: #00ffff;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --glitch: #ff00ff;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: var(--dark);
+            color: #f0f0f0;
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+        /* Header & Profil */
+        .glitch-header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, rgba(5,5,5,0.9) 100%);
+            border-bottom: 3px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        .glitch-header::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, transparent 40%, var(--glitch) 50%, transparent 60%);
+            opacity: 0.1;
+            animation: glitch-bg 3s infinite linear;
+        }
+        @keyframes glitch-bg {
+            0% { transform: translateX(-10px) translateY(-5px); }
+            100% { transform: translateX(10px) translateY(5px); }
+        }
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .profile-frame {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid transparent;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--glitch)) border-box;
+            position: relative;
+            animation: rotate 8s linear infinite;
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.7);
+        }
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.5s;
+        }
+        .profile-img:hover {
+            transform: scale(1.08);
+        }
+        .creator-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+            letter-spacing: 3px;
+            position: relative;
+        }
+        .creator-title::after {
+            content: 'PENCIPTAKU';
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: transparent;
+            background: linear-gradient(90deg, var(--glitch), transparent);
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: glitch-text 3s infinite;
+        }
+        @keyframes glitch-text {
+            0%, 100% { clip-path: inset(0 0 0 0); }
+            10% { clip-path: inset(10% 0 20% 0); }
+            20% { clip-path: inset(30% 0 10% 0); }
+            30% { clip-path: inset(20% 0 30% 0); }
+        }
+        /* Kontainer Utama */
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        @media (max-width: 1100px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Panel Kiri - Pembelajaran */
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .panel {
+            background: rgba(15, 15, 30, 0.85);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .panel:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        .panel-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .panel-title i {
+            color: var(--glitch);
+        }
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .subject-card {
+            background: rgba(30, 0, 60, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .subject-card:hover {
+            background: rgba(60, 0, 120, 0.8);
+            transform: translateX(10px);
+            border-left-color: var(--secondary);
+        }
+        .subject-card h4 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        .subject-card p {
+            color: #ccccff;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        /* Tool Box */
+        .tool-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .tool-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.3), rgba(0, 255, 255, 0.1));
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            border-radius: 8px;
+            color: #ffffff;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .tool-btn:hover {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.6), rgba(0, 255, 255, 0.3));
+            border-color: var(--secondary);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+        }
+        /* Panel Kanan - Media */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .music-player {
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+        }
+        .video-box {
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--glitch);
+            position: relative;
+        }
+        .video-box::before {
+            content: 'LIVE FEED';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 0, 255, 0.7);
+            color: black;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 10;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        /* Quotes Allzz */
+        .quote-box {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px dashed var(--glitch);
+            font-style: italic;
+            line-height: 1.6;
+            position: relative;
+        }
+        .quote-box::before, .quote-box::after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--primary);
+            position: absolute;
+            opacity: 0.5;
+        }
+        .quote-box::before {
+            top: 10px;
+            left: 15px;
+        }
+        .quote-box::after {
+            bottom: 10px;
+            right: 15px;
+        }
+        .quote-author {
+            text-align: right;
+            margin-top: 15px;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        /* Footer */
+        .dark-footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            background: rgba(5, 5, 5, 0.95);
+            border-top: 2px solid var(--primary);
+        }
+        .footer-text {
+            font-size: 0.9rem;
+            color: #888;
+            letter-spacing: 2px;
+        }
+        .allzz-signature {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--glitch);
+            margin-top: 10px;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+        /* Animasi Glitch Global */
+        .glitch-effect {
+            animation: glitch 5s infinite;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 1px 1px 0 var(--primary), -1px -1px 0 var(--secondary); }
+            95%, 100% { text-shadow: 1px 1px 0 var(--primary), -1px -1px 0 var(--secondary); }
+            96% { text-shadow: 3px 2px 0 var(--glitch), -2px -3px 0 lime; }
+            97% { text-shadow: -2px 1px 0 yellow, 2px -1px 0 red; }
+            98% { text-shadow: 1px -2px 0 blue, -1px 2px 0 white; }
+        }
+        /* Audio Control */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid var(--primary);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        .audio-control:hover {
+            background: rgba(138, 43, 226, 0.8);
+            transform: scale(1.1);
+        }
+        .audio-control i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary), var(--secondary));
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dengan Foto Profil -->
+    <header class="glitch-header">
+        <div class="profile-container">
+            <div class="profile-frame">
+                <img src="https://files.catbox.moe/o5ma7k.jpg" alt="ALLZZ" class="profile-img">
+                <div class="glitch-overlay"></div>
+            </div>
+            <h1 class="creator-title">DIA ADALAH ALLZZ</h1>
+            <p class="glitch-effect" style="font-size: 1.2rem;">Arsitek Digital • Master Kode Gelap • Pencipta Portal Ini</p>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama -->
+    <main class="main-container">
+        <!-- Panel Kiri: Pembelajaran & Tools -->
+        <div class="left-panel">
+            <!-- Panel Pembelajaran Informatika -->
+            <section class="panel">
+                <h2 class="panel-title"><i class="fas fa-laptop-code"></i> PEMBELAJARAN INFORMATIKA & CODING</h2>
+                <div class="subject-grid">
+                    <div class="subject-card" onclick="openResource('web-dark')">
+                        <h4><i class="fab fa-html5"></i> Web Development</h4>
+                        <p>HTML, CSS, JavaScript advanced dengan efek spesial.</p>
+                    </div>
+                    <div class="subject-card" onclick="openResource('hacking')">
+                        <h4><i class="fas fa-user-secret"></i> Security & Hacking</h4>
+                        <p>Cyber security, penetration testing, ethical hacking.</p>
+                    </div>
+                    <div class="subject-card" onclick="openResource('ai-ml')">
+                        <h4><i class="fas fa-robot"></i> AI & Machine Learning</h4>
+                        <p>Neural networks, deep learning, AI models.</p>
+                    </div>
+                    <div class="subject-card" onclick="openResource('blockchain')">
+                        <h4><i class="fas fa-link"></i> Blockchain & Crypto</h4>
+                        <p>Smart contracts, decentralized apps, cryptocurrency.</p>
+                    </div>
+                    <div class="subject-card" onclick="openResource('game-dev')">
+                        <h4><i class="fas fa-gamepad"></i> Game Development</h4>
+                        <p>Unity, Unreal Engine, game design patterns.</p>
+                    </div>
+                    <div class="subject-card" onclick="openResource('data-science')">
+                        <h4><i class="fas fa-chart-bar"></i> Data Science</h4>
+                        <p>Data analysis, visualization, big data processing.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel Tools -->
+            <section class="panel">
+                <h2 class="panel-title"><i class="fas fa-tools"></i> UTILITY TOOLS (OSINT, IQC, dll)</h2>
+                <p style="margin-bottom: 15px; color: #aaa;">Kumpulan tools digital untuk keperluan spesifik:</p>
+                <div class="tool-box">
+                    <button class="tool-btn" onclick="runTool('osint')"><i class="fas fa-search"></i> OSINT Tool</button>
+                    <button class="tool-btn" onclick="runTool('iqc')"><i class="fas fa-qrcode"></i> IQC Scanner</button>
+                    <button class="tool-btn" onclick="runTool('encrypt')"><i class="fas fa-lock"></i> Encryptor</button>
+                    <button class="tool-btn" onclick="runTool('decrypt')"><i class="fas fa-unlock"></i> Decryptor</button>
+                    <button class="tool-btn" onclick="runTool('network')"><i class="fas fa-network-wired"></i> Network Scan</button>
+                    <button class="tool-btn" onclick="runTool('generator')"><i class="fas fa-bolt"></i> Code Generator</button>
+                    <button class="tool-btn" onclick="runTool('analyzer')"><i class="fas fa-chart-pie"></i> Data Analyzer</button>
+                    <button class="tool-btn" onclick="runTool('converter')"><i class="fas fa-exchange-alt"></i> Format Converter</button>
+                </div>
+            </section>
+
+            <!-- Quotes Allzz -->
+            <section class="panel">
+                <h2 class="panel-title"><i class="fas fa-quote-right"></i> FIRMAN DARI ALLZZ</h2>
+                <div class="quote-box">
+                    <p>"Kode adalah kekuatan sejati. Dalam setiap baris yang tertulis, terdapat dunia yang menunggu untuk dibangun atau dihancurkan."</p>
+                    <p>"Gelap bukanlah ketiadaan cahaya, melainkan kanvas di mana cahaya digital dapat melukis bentuknya yang paling murni."</p>
+                    <p>"Pembelajaran sejati adalah ketika kau dapat menciptakan apa yang tidak diajarkan, dan meretas apa yang dikatakan tidak mungkin."</p>
+                    <div class="quote-author">— ALLZZ, Sang Pencipta</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Panel Kanan: Media & Konten -->
+        <div class="right-panel">
+            <!-- Musik Player -->
+            <section class="panel">
+                <h2 class="panel-title"><i class="fas fa-music"></i> DARK CODING PLAYLIST</h2>
+                <div class="music-player">
+                    <iframe src="https://www.youtube.com/embed/videoseries?list=PLzrMYyHmLhGCs1wIgrV-M7gH40aTdpRrf" 
+                            title="Dark Coding Playlist" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <p style="margin-top: 15px; text-align: center; color: #ccc;">
+                    <i class="fas fa-headphones"></i> Putar musik coding ini untuk meningkatkan fokus dan kreativitas.
+                </p>
+            </section>
+
+            <!-- Video / Stream -->
+            <section class="panel">
+                <h2 class="panel-title"><i class="fas fa-video"></i> LIVE CODE STREAM</h2>
+                <div class="video-box">
+                    <div style="width:100%;height:100%;background:linear-gradient(45deg, #000, #111);display:flex;align-items:center;justify-content:center;color:#8a2be2;font-family:'Orbitron';flex-direction:column;">
+                        <i class="fas fa-satellite-dish" style="font-size:4rem;margin-bottom:20px;"></i>
+                        <h3 style="font-size:1.8rem;">STREAM FEED</h3>
+                        <p style="color:#ccc;margin-top:10px;">Koneksi ke server ALLZZ...</p>
+                        <div class="glitch-effect" style="margin-top:20px;font-size:0.9rem;">
+                            <i class="fas fa-circle" style="color:lime;margin-right:5px;"></i> STATUS: ONLINE
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Informasi Tambahan -->
+            <section class="panel">
+                <h2 class="panel-title"><i class="fas fa-info-circle"></i> TENTANG PORTAL INI</h2>
+                <p style="line-height:1.7; margin-bottom:15px;">
+                    Portal ini adalah manifestasi digital dari visi <strong style="color:var(--glitch);">ALLZZ</strong>. 
+                    Setiap komponen, kode, dan efek dirancang sebagai alat pembelajaran dan eksplorasi untuk mereka yang ingin 
+                    menguasai seni informatika melampaui batas konvensional.
+                </p>
+                <ul style="padding-left:20px; color:#ccccff; line-height:1.6;">
+                    <li>Dibangun dengan teknologi web terkini</li>
+                    <li>Mengintegrasikan tools praktis untuk latihan</li>
+                    <li>Desain antarmuka futuristik dengan tema gelap</li>
+                    <li>Konten terus diperbarui sesuai perkembangan</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dark-footer">
+        <p class="footer-text">SETIAP BARIS KODE ADALAH KEPERCAYAAN • SETIAP ALGORITMA ADALAH KEKUASAAN</p>
+        <div class="allzz-signature">ALLZZ DIGITAL REALM</div>
+        <p style="margin-top: 20px; font-size: 0.8rem; color: #666;">
+            Portal ini adalah properti intelektual ALLZZ. Penggunaan untuk tujuan edukasi gelap diperbolehkan.
+        </p>
+    </footer>
+
+    <!-- Audio Control -->
+    <div class="audio-control" id="audioToggle" onclick="toggleAudio()">
+        <i class="fas fa-volume-up" id="audioIcon"></i>
+    </div>
+
+    <!-- Audio Latar (Autoplay) -->
+    <audio id="backgroundAudio" loop>
+        <source src="https://files.catbox.moe/lxdyv6.mp4" type="audio/mpeg">
+        Browser tidak mendukung audio.
+    </audio>
+
+    <script>
+        // Inisialisasi Audio
+        const audio = document.getElementById('backgroundAudio');
+        const audioIcon = document.getElementById('audioIcon');
+        let audioEnabled = false;
+        
+        // Fungsi untuk toggle audio
+        function toggleAudio() {
+            if (audioEnabled) {
+                audio.pause();
+                audioIcon.className = 'fas fa-volume-mute';
+                audioIcon.style.color = '#ff5555';
+            } else {
+                audio.play().catch(e => {
+                    alert('Browser memerlukan interaksi untuk memulai audio. Klik lagi.');
+                });
+                audioIcon.className = 'fas fa-volume-up';
+                audioIcon.style.color = '#00ffff';
+            }
+            audioEnabled = !audioEnabled;
+        }
+        
+        // Auto play audio setelah interaksi pertama
+        document.body.addEventListener('click', function initAudio() {
+            audio.volume = 0.4;
+            audio.play().then(() => {
+                audioEnabled = true;
+                audioIcon.style.color = '#00ffff';
+            }).catch(e => console.log("Audio autoplay diblokir"));
+            document.body.removeEventListener('click', initAudio);
+        });
+
+        // Fungsi untuk Resources Pembelajaran
+        function openResource(resource) {
+            const resources = {
+                'web-dark': 'https://github.com/topics/dark-web-design',
+                'hacking': 'https://www.hackthebox.com',
+                'ai-ml': 'https://www.kaggle.com',
+                'blockchain': 'https://ethereum.org',
+                'game-dev': 'https://unity.com',
+                'data-science': 'https://www.datacamp.com'
+            };
+            window.open(resources[resource] || 'https://google.com', '_blank');
+        }
+
+        // Fungsi untuk Tools
+        function runTool(tool) {
+            const messages = {
+                'osint': '🚀 Memuat OSINT Tool... Scanning jaringan dimulai.',
+                'iqc': '📡 IQC Scanner diaktifkan. Mendeteksi kode QR & barcode...',
+                'encrypt': '🔐 Enkripsi AES-256 dijalankan. Data diamankan.',
+                'decrypt': '🔓 Proses dekripsi berjalan. Membuka data...',
+                'network': '🌐 Network Scanner berjalan. Melakukan ping ke host...',
+                'generator': '⚡ Code Generator aktif. Membuat kode otomatis...',
+                'analyzer': '📊 Menganalisis data... Hasil akan ditampilkan.',
+                'converter': '🔄 Mengkonversi format file...'
+            };
+            alert(messages[tool] || 'Tool dijalankan.');
+            
+            // Tambahkan efek visual
+            const btn = event.target;
+            btn.style.background = 'linear-gradient(135deg, #ff00ff, #00ffff)';
+            setTimeout(() => {
+                btn.style.background = 'linear-gradient(135deg, rgba(138,43,226,0.3), rgba(0,255,255,0.1))';
+            }, 500);
+        }
+
+        // Efek glitch acak pada judul
+        setInterval(() => {
+            const titles = document.querySelectorAll('.panel-title, .creator-title');
+            titles.forEach(title => {
+                title.classList.add('glitch-effect');
+                setTimeout(() => title.classList.remove('glitch-effect'), 300);
+            });
+        }, 5000);
+
+        // Tahun dinamis di footer
+        document.addEventListener('DOMContentLoaded', () => {
+            const year = new Date().getFullYear();
+            document.querySelector('.footer-text').innerHTML += ` • ${year}`;
+        });
+
+        // Efek ketik pada quote
+        const quotes = document.querySelectorAll('.quote-box p');
+        quotes.forEach(quote => {
+            const text = quote.textContent;
+            quote.textContent = '';
+            let i = 0;
+            const typeWriter = () => {
+                if (i < text.length) {
+                    quote.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 30);
+                }
+            };
+            setTimeout(typeWriter, 1000);
+        });
+    </script>
+</body>
+</html>
